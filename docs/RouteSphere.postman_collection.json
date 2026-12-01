@@ -1,0 +1,38 @@
+{
+  "info": {
+    "name": "RouteSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {"method": "GET", "url": "http://localhost:4000/health"}
+    },
+    {
+      "name": "List shipments",
+      "request": {"method": "GET", "url": "http://localhost:4000/api/v1/shipments?page=1&limit=20"}
+    },
+    {
+      "name": "Create shipment",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"origin\": \"Austin\",\n  \"destination\": \"Dallas\"\n}"},
+        "url": "http://localhost:4000/api/v1/shipments"
+      }
+    },
+    {
+      "name": "Ingest GPS event",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"shipmentId\": \"RS-2048\",\n  \"eventId\": \"gps-001\",\n  \"latitude\": 30.2672,\n  \"longitude\": -97.7431,\n  \"recordedAt\": \"2026-12-01T10:00:00Z\"\n}"},
+        "url": "http://localhost:4000/api/v1/gps-events"
+      }
+    },
+    {
+      "name": "Tracking health",
+      "request": {"method": "GET", "url": "http://localhost:8000/health"}
+    }
+  ]
+}
