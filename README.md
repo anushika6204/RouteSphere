@@ -21,9 +21,9 @@ RouteSphere is a synthetic logistics platform with a Next.js dispatcher UI, an E
    docker compose up --build
    ```
 3. Open:
-   - UI: http://localhost:3000
-   - API: http://localhost:4000/health
-   - Tracking OpenAPI: http://localhost:8000/docs
+   - UI
+   - API
+   - Tracking OpenAPI
 
 ## Run without Docker
 
